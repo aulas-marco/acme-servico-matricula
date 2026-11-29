@@ -1,6 +1,6 @@
 # Rastreabilidade entre cenários, decisões e código
 
-A tabela liga cada cenário de qualidade de `docs/cenarios-qualidade.md` às decisões que respondem a ele, aos elementos de código que realizam essas decisões e à verificação que confirma o resultado. Uma linha com verificação pendente indica uma decisão ainda sem evidência automática.
+A tabela liga cada cenário de qualidade de `docs/cenarios-qualidade.md` às decisões que respondem a ele, aos elementos de código que realizam essas decisões e à verificação que confirma o resultado. Uma linha com verificação pendente indica uma decisão ainda sem evidência automática. Todas as verificações automáticas da tabela, inclusive o teste de carga em modo curto, são executadas pela esteira de integração contínua definida em `.github/workflows/ci.yml` a cada alteração do código.
 
 | Cenário | Decisão | Código | Verificação |
 | --- | --- | --- | --- |

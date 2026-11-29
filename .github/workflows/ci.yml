@@ -1,0 +1,48 @@
+# Esteira de integração contínua do serviço de matrícula.
+# Cada alteração enviada ao repositório executa as funções de adequação:
+# testes automatizados, contratos de dependência entre módulos e um teste
+# de carga reduzido com a meta do percentil 95 e o limite de falhas.
+name: Integração contínua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes-e-fronteiras:
+    name: Testes e fronteiras entre módulos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instala as dependências
+        run: pip install -e ".[dev]"
+      - name: Executa os testes automatizados
+        run: pytest -v
+      - name: Verifica os contratos de dependência entre módulos
+        run: lint-imports
+
+  carga-reduzida:
+    name: Teste de carga reduzido
+    needs: testes-e-fronteiras
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instala as dependências
+        run: pip install -e ".[dev]"
+      - name: Executa o teste de carga em modo curto
+        run: scripts/teste-carga.sh curto
+      - name: Guarda as estatísticas da execução
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-teste-carga
+          path: carga/resultados/execucao-*

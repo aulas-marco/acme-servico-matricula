@@ -90,6 +90,10 @@ scripts/teste-carga.sh completo   # 5.800 sessões, 100 novas por segundo, 10 mi
 
 Cada execução grava as estatísticas em `carga/resultados/execucao-*`, arquivos que ficam fora do controle de versão. O resultado de uma execução curta está guardado como exemplo em `carga/resultados/exemplo-curto-terminal.txt`. O modo completo distribui os usuários simulados por todos os núcleos de processador da máquina com a opção `--processes -1` do Locust e exige uma máquina com folga de memória. O serviço roda num único processo do Uvicorn, porque o estado das matrículas fica em memória.
 
+## Esteira de integração contínua
+
+O arquivo `.github/workflows/ci.yml` define a esteira executada pelo GitHub Actions a cada envio para a *branch* `main` e a cada *pull request*. O primeiro trabalho executa os testes com `pytest` e os contratos de dependência com `lint-imports`. O segundo trabalho só começa quando o primeiro passa, executa `scripts/teste-carga.sh curto` e guarda as estatísticas como artefato da execução. A esteira pode ser executada localmente com o `act`, ferramenta que reproduz os trabalhos do GitHub Actions em contêineres Docker. No comando `act push -P ubuntu-latest=catthehacker/ubuntu:act-latest --artifact-server-path /tmp/artefatos`, a última opção cria o servidor local que recebe o artefato do teste de carga.
+
 ## Estrutura do repositório
 
 | Caminho | Conteúdo |
@@ -106,5 +110,6 @@ Cada execução grava as estatísticas em `carga/resultados/execucao-*`, arquivo
 | `src/servico_matricula/matricula/` | Módulo de matrícula: confirmação da inscrição na turma |
 | `tests/` | Testes automatizados |
 | `carga/locustfile.py` | Teste de carga do pico de matrícula, com a verificação automática da meta |
+| `.github/workflows/ci.yml` | Esteira de integração contínua com testes, contratos de dependência e teste de carga reduzido |
 | `scripts/teste-carga.sh` | Inicia o serviço, executa o teste de carga e encerra o serviço |
 | `pyproject.toml` | Dependências, configuração dos testes e contratos de dependência entre módulos |
