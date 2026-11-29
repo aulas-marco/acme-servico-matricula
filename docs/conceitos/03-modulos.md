@@ -194,7 +194,7 @@ class ServicoMatricula:
 
 As recusas do serviço são exceções declaradas no contrato da matrícula. A rota HTTP traduz cada recusa num código de resposta, conforme a tabela abaixo.
 
-[`api.py`](../../src/servico_matricula/matricula/api.py#L16-L21)
+[`api.py`](../../src/servico_matricula/matricula/api.py#L17-L22)
 
 ```python
 CODIGO_HTTP_POR_RECUSA: dict[type[MatriculaRecusada], int] = {
@@ -213,7 +213,7 @@ pytest tests/test_matricula.py tests/test_api.py -v
 
 Mark Seemann define a raiz de composição como o ponto único da aplicação em que as implementações concretas são criadas e ligadas pelas interfaces. Os módulos recebem as dependências prontas e não sabem qual implementação foi escolhida. No serviço de matrícula esse ponto é a função `criar_aplicacao` do arquivo `principal.py`, que é o único arquivo a importar as implementações concretas dos três módulos.
 
-[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L35-L37)
+[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L46-L49)
 
 ```python
     oferta = CatalogoOferta(gerar_turmas(), latencia_leitura_s=latencia_oferta_s)
@@ -239,7 +239,7 @@ layers = [
 
 O contrato de proibição controla quais arquivos de um módulo outro módulo pode importar. A matrícula pode importar só os arquivos de contrato, porque todo o restante de oferta e de elegibilidade consta da lista de módulos proibidos.
 
-[`pyproject.toml`](../../pyproject.toml#L49-L57)
+[`pyproject.toml`](../../pyproject.toml#L49-L58)
 
 ```toml
 name = "O módulo de matrícula usa só os contratos públicos de oferta e de elegibilidade"

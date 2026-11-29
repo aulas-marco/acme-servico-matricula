@@ -72,10 +72,11 @@ curl http://localhost:8000/saude
 curl http://localhost:8000/ofertas/ES1-T01
 curl -X POST http://localhost:8000/matriculas \
   -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: pedido-000002-ES1-T01' \
   -d '{"matricula_aluno": "000002", "codigo_turma": "ES1-T01"}'
 ```
 
-Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<disciplina>-T<nn>`, como `ES1-T01` e `ARQ1-T20`. As variáveis de ambiente `ACME_LATENCIA_NUCLEO_MS` e `ACME_LATENCIA_OFERTA_MS` definem as latências simuladas do núcleo acadêmico e da leitura do catálogo de turmas, com padrão de 50 e 20 milissegundos.
+Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<disciplina>-T<nn>`, como `ES1-T01` e `ARQ1-T20`. As variáveis de ambiente `ACME_LATENCIA_NUCLEO_MS` e `ACME_LATENCIA_OFERTA_MS` definem as latências simuladas do núcleo acadêmico e da leitura do catálogo de turmas, com padrão de 50 e 20 milissegundos. O documento [`docs/taticas-desempenho.md`](docs/taticas-desempenho.md) descreve as variáveis `ACME_TRABALHADORES_FILA` e `ACME_CAPACIDADE_FILA`, que definem o número de trabalhadores e a capacidade da fila de confirmação.
 
 ## Estrutura do repositório
 
@@ -85,6 +86,7 @@ Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<di
 | `docs/conceitos/` | Conceitos de arquitetura de cada etapa, com diagramas, fontes e a ligação de cada conceito ao código e ao comando que o verifica |
 | `docs/cenarios-qualidade.md` | Cenários de qualidade de desempenho e de disponibilidade, com a conferência de cada cenário |
 | `docs/adr/` | Registros de decisão arquitetural no formato de Nygard |
+| `docs/taticas-desempenho.md` | Fila, idempotência e cache aplicados ao pico de matrícula, com os parâmetros de execução |
 | `docs/rastreabilidade.md` | Ligação entre cenário de qualidade, decisão, código e verificação |
 | `src/servico_matricula/principal.py` | Raiz de composição: cria os módulos, liga os contratos e publica as rotas HTTP |
 | `src/servico_matricula/oferta/` | Módulo de oferta: turmas abertas no período e controle de vagas |

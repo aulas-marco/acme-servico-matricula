@@ -52,6 +52,7 @@ source_modules = ["servico_matricula.matricula"]
 forbidden_modules = [
     "servico_matricula.oferta.catalogo",
     "servico_matricula.oferta.api",
+    "servico_matricula.oferta.cache",
     "servico_matricula.elegibilidade.verificador",
     "servico_matricula.elegibilidade.fachada_nucleo",
 ]

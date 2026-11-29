@@ -86,7 +86,7 @@ Para Nygard, as consequências registram o que a decisão permite e o que ela cu
 
 A decisão aparece no código na raiz de composição. A função `criar_aplicacao` cria os três módulos no mesmo processo e entrega a oferta e a elegibilidade à matrícula, de modo que as chamadas entre módulos são chamadas de função sem rede.
 
-[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L35-L37)
+[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L46-L49)
 
 ```python
     oferta = CatalogoOferta(gerar_turmas(), latencia_leitura_s=latencia_oferta_s)
@@ -126,7 +126,7 @@ lint-imports
 
 Neste repositório, rastreabilidade é a ligação de cada cenário de qualidade à decisão que responde a ele, ao elemento de código que realiza a decisão e à verificação que confirma o resultado. A tabela abaixo é a primeira versão dessa ligação. A palavra "Pendente" na última coluna marca a decisão que ainda não tem evidência automática.
 
-[`rastreabilidade.md`](../../docs/rastreabilidade.md#L5-L11)
+[`rastreabilidade.md`](../../docs/rastreabilidade.md#L5-L13)
 
 ```markdown
 | Cenário | Decisão | Código | Verificação |

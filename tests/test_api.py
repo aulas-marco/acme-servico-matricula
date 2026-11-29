@@ -6,7 +6,9 @@ from servico_matricula.principal import criar_aplicacao
 
 @pytest.fixture
 def cliente():
-    return TestClient(criar_aplicacao(latencia_nucleo_s=0, latencia_oferta_s=0))
+    # O bloco with executa o ciclo de vida da aplicação, que inicia a fila.
+    with TestClient(criar_aplicacao(latencia_nucleo_s=0, latencia_oferta_s=0)) as cliente:
+        yield cliente
 
 
 def test_lista_turmas_ofertadas(cliente):
@@ -40,3 +42,28 @@ def test_recusa_turma_inexistente_com_404(cliente):
     )
 
     assert resposta.status_code == 404
+
+
+def test_envio_repetido_com_a_mesma_chave_devolve_a_mesma_confirmacao(cliente):
+    pedido = {"matricula_aluno": "000002", "codigo_turma": "BD1-T01"}
+    cabecalho = {"Idempotency-Key": "pedido-000002-BD1-T01"}
+
+    primeira = cliente.post("/matriculas", json=pedido, headers=cabecalho)
+    segunda = cliente.post("/matriculas", json=pedido, headers=cabecalho)
+
+    assert primeira.status_code == segunda.status_code == 201
+    assert primeira.json() == segunda.json()
+    assert cliente.get("/ofertas/BD1-T01").json()["vagas_disponiveis"] == 59
+
+
+def test_mesma_chave_em_pedido_diferente_e_recusada(cliente):
+    cabecalho = {"Idempotency-Key": "chave-unica"}
+    cliente.post(
+        "/matriculas", json={"matricula_aluno": "000002", "codigo_turma": "BD1-T01"}, headers=cabecalho
+    )
+
+    resposta = cliente.post(
+        "/matriculas", json={"matricula_aluno": "000004", "codigo_turma": "BD1-T01"}, headers=cabecalho
+    )
+
+    assert resposta.status_code == 422

@@ -42,7 +42,7 @@ No modelo C4 de Simon Brown, contêiner é uma unidade executável ou de armazen
 
 Nesta marca o serviço de matrícula expõe uma única rota, que informa se o processo está no ar. A versão devolvida pela rota vem do pacote `servico_matricula`.
 
-[`saude`, em `principal.py`](../../src/servico_matricula/principal.py#L41-L44)
+[`saude`, em `principal.py`](../../src/servico_matricula/principal.py#L62-L65)
 
 ```python
 @app.get("/saude")
