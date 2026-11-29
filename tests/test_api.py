@@ -67,3 +67,21 @@ def test_mesma_chave_em_pedido_diferente_e_recusada(cliente):
     )
 
     assert resposta.status_code == 422
+
+
+def test_nucleo_lento_devolve_503_dentro_do_tempo_limite():
+    import time
+
+    aplicacao = criar_aplicacao(latencia_nucleo_s=1.0, latencia_oferta_s=0, tempo_limite_nucleo_s=0.1)
+    with TestClient(aplicacao) as cliente:
+        inicio = time.monotonic()
+        resposta = cliente.post(
+            "/matriculas", json={"matricula_aluno": "000002", "codigo_turma": "ES1-T01"}
+        )
+        duracao = time.monotonic() - inicio
+
+    assert resposta.status_code == 503
+    assert resposta.headers["Retry-After"] == "5"
+    assert duracao < 0.5
+    with TestClient(aplicacao) as cliente:
+        assert cliente.get("/ofertas/ES1-T01").status_code == 200

@@ -73,7 +73,7 @@ Quando a fila está cheia, a chamada `put_nowait` falha e o pedido é recusado n
 
 A rota traduz a fila cheia no código HTTP 503 com o cabeçalho `Retry-After` de 1 segundo e com a orientação de repetir o pedido com a mesma chave. O custo declarado da tática é que parte dos alunos recebe a orientação de repetir o pedido. O tempo de espera na fila também entra nos 4 segundos da meta.
 
-[`criar_rotas.confirmar_matricula`, em `matricula/api.py`](../../src/servico_matricula/matricula/api.py#L48-L53)
+[`criar_rotas.confirmar_matricula`, em `matricula/api.py`](../../src/servico_matricula/matricula/api.py#L55-L60)
 
 ```python
         except FilaCheia:
@@ -185,7 +185,7 @@ pytest tests/test_cache_oferta.py -v
 
 Os módulos de domínio não conhecem as táticas. A raiz de composição envolve o catálogo com o cache antes de entregá-lo à matrícula e envolve o serviço de matrícula com a fila. Os parâmetros da fila vêm das variáveis de ambiente `ACME_TRABALHADORES_FILA` e `ACME_CAPACIDADE_FILA`, com os padrões de 32 trabalhadores e 2.000 posições.
 
-[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L41-L50)
+[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L42-L55)
 
 ```python
     if trabalhadores_fila is None:
@@ -202,7 +202,7 @@ Os módulos de domínio não conhecem as táticas. A raiz de composição envolv
 
 A fila é iniciada e encerrada no ciclo de vida da aplicação. O registro de idempotência é entregue à rota de confirmação.
 
-[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L52-L56)
+[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L57-L61)
 
 ```python
     @asynccontextmanager

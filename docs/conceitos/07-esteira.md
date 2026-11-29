@@ -28,7 +28,7 @@ Fowler, Humble e Farley descrevem a integração contínua como a prática em qu
 
 Para Humble e Farley, a esteira versionada é a definição da esteira guardada no próprio repositório. Com a definição no repositório, a regra de verificação muda junto com o código e fica registrada no mesmo histórico. Ford, Parsons e Kua chamam de função de adequação acionada a verificação executada quando um evento acontece. O evento desta esteira é o envio de uma alteração para a *branch* `main` ou a abertura de um *pull request*.
 
-[`ci.yml`](../../.github/workflows/ci.yml#L5-L10)
+[`ci.yml`](../../.github/workflows/ci.yml#L6-L11)
 
 ```yaml
 name: Integração contínua
@@ -43,7 +43,7 @@ on:
 
 O primeiro trabalho instala o projeto e executa `pytest` e `lint-imports`, que são os mesmos comandos usados localmente em todas as etapas anteriores. A esteira executa esses comandos em toda alteração enviada ao repositório.
 
-[`ci.yml`](../../.github/workflows/ci.yml#L13-L27)
+[`ci.yml`](../../.github/workflows/ci.yml#L14-L28)
 
 ```yaml
   testes-e-fronteiras:
@@ -67,7 +67,7 @@ O primeiro trabalho instala o projeto e executa `pytest` e `lint-imports`, que s
 
 A chave `needs` faz o segundo trabalho esperar o primeiro, o que impede medir o desempenho de um código já reprovado nos testes ou nos contratos. O segundo trabalho executa o script do teste de carga em modo curto com 50 sessões por 15 segundos. O código de saída do script decide o resultado do trabalho. A condição `if: always()` guarda as estatísticas como artefato da execução mesmo quando o teste reprova.
 
-[`ci.yml`](../../.github/workflows/ci.yml#L29-L48)
+[`ci.yml`](../../.github/workflows/ci.yml#L30-L49)
 
 ```yaml
   carga-reduzida:

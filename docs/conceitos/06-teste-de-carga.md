@@ -56,7 +56,7 @@ RECUSAS_DE_NEGOCIO = {409, 422}
 
 A confirmação tem peso 3 no decorador `task`, de modo que cada sessão faz em média três confirmações para cada consulta de turma.
 
-[`SessaoDeAluno.confirmar_matricula`, em `carga/locustfile.py`](../../carga/locustfile.py#L48-L60)
+[`SessaoDeAluno.confirmar_matricula`, em `carga/locustfile.py`](../../carga/locustfile.py#L48-L72)
 
 ```python
     @task(3)
@@ -87,7 +87,7 @@ LIMITE_TAXA_FALHAS = float(os.environ.get("ACME_LIMITE_TAXA_FALHAS", 0.001))
 
 A função `verificar_meta` roda quando o Locust encerra a execução. Ela calcula o percentil 95 e a taxa de falhas da confirmação e compara cada valor com o limite correspondente. O resultado sai no código de saída do processo, que a esteira de integração lê como aprovação ou reprovação.
 
-[`verificar_meta`, em `carga/locustfile.py`](../../carga/locustfile.py#L63-L89)
+[`verificar_meta`, em `carga/locustfile.py`](../../carga/locustfile.py#L75-L109)
 
 ```python
 @events.quitting.add_listener

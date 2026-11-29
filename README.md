@@ -92,7 +92,18 @@ Cada execução grava as estatísticas em `carga/resultados/execucao-*`, arquivo
 
 ## Esteira de integração contínua
 
-O arquivo `.github/workflows/ci.yml` define a esteira executada pelo GitHub Actions a cada envio para a *branch* `main` e a cada *pull request*. O primeiro trabalho executa os testes com `pytest` e os contratos de dependência com `lint-imports`. O segundo trabalho só começa quando o primeiro passa, executa `scripts/teste-carga.sh curto` e guarda as estatísticas como artefato da execução. A esteira pode ser executada localmente com o `act`, ferramenta que reproduz os trabalhos do GitHub Actions em contêineres Docker. No comando `act push -P ubuntu-latest=catthehacker/ubuntu:act-latest --artifact-server-path /tmp/artefatos`, a última opção cria o servidor local que recebe o artefato do teste de carga.
+O arquivo `.github/workflows/ci.yml` define a esteira executada pelo GitHub Actions a cada envio para a *branch* `main` e a cada *pull request*. O primeiro trabalho executa os testes com `pytest` e os contratos de dependência com `lint-imports`. O segundo trabalho só começa quando o primeiro passa, executa `scripts/teste-carga.sh curto` e guarda as estatísticas como artefato da execução. O terceiro trabalho valida o modelo C4 escrito em Structurizr DSL. A esteira pode ser executada localmente com o `act`, ferramenta que reproduz os trabalhos do GitHub Actions em contêineres Docker. No comando `act push -P ubuntu-latest=catthehacker/ubuntu:act-latest --artifact-server-path /tmp/artefatos`, a última opção cria o servidor local que recebe o artefato do teste de carga.
+
+## Modelo C4
+
+O modelo C4 está escrito em Structurizr DSL no arquivo `docs/c4/workspace.dsl`, com as visões de contexto, de contêineres e de componentes do serviço de matrícula. A validação local usa a imagem Docker oficial do Structurizr:
+
+```bash
+docker run --rm -v "$PWD/docs/c4:/w" structurizr/structurizr validate -workspace /w/workspace.dsl
+docker run --rm -v "$PWD/docs/c4:/w" structurizr/structurizr export -workspace /w/workspace.dsl -format mermaid -output /w/saida
+```
+
+O segundo comando exporta as três visões em formato Mermaid para a pasta `docs/c4/saida`, que fica fora do controle de versão. O terceiro trabalho da esteira de integração contínua repete a validação a cada alteração do modelo.
 
 ## Estrutura do repositório
 
@@ -103,6 +114,8 @@ O arquivo `.github/workflows/ci.yml` define a esteira executada pelo GitHub Acti
 | `docs/cenarios-qualidade.md` | Cenários de qualidade de desempenho e de disponibilidade, com a conferência de cada cenário |
 | `docs/adr/` | Registros de decisão arquitetural no formato de Nygard |
 | `docs/taticas-desempenho.md` | Fila, idempotência e cache aplicados ao pico de matrícula, com os parâmetros de execução |
+| `docs/revisao.md` | Método de conferência, correções registradas e achados da revisão de ponta a ponta |
+| `docs/c4/workspace.dsl` | Modelo C4 como código nos níveis de contexto, contêiner e componente |
 | `docs/rastreabilidade.md` | Ligação entre cenário de qualidade, decisão, código e verificação |
 | `src/servico_matricula/principal.py` | Raiz de composição: cria os módulos, liga os contratos e publica as rotas HTTP |
 | `src/servico_matricula/oferta/` | Módulo de oferta: turmas abertas no período e controle de vagas |

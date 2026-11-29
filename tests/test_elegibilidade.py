@@ -39,3 +39,12 @@ def test_pre_requisito_nao_cursado(verificador):
 
     assert not resultado.elegivel
     assert resultado.motivo == "Pré-requisitos não cursados: ALG2"
+
+
+def test_nucleo_lento_alem_do_tempo_limite_levanta_indisponibilidade():
+    from servico_matricula.elegibilidade.contrato import NucleoIndisponivel
+
+    lento = ServicoElegibilidade(FachadaNucleoSimulada(latencia_s=0.5), tempo_limite_s=0.05)
+
+    with pytest.raises(NucleoIndisponivel):
+        verificar(lento, "000002")

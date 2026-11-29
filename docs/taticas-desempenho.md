@@ -18,6 +18,7 @@ A idempotência não consta do catálogo de táticas de desempenho de Bass, Clem
 | --- | --- | --- |
 | `ACME_TRABALHADORES_FILA` | 32 | Número máximo de confirmações processadas ao mesmo tempo |
 | `ACME_CAPACIDADE_FILA` | 2000 | Pedidos que podem aguardar na fila antes da recusa com o código HTTP 503 |
+| `ACME_TEMPO_LIMITE_NUCLEO_MS` | 2000 | Tempo máximo de espera pela resposta do núcleo antes da recusa com o código HTTP 503, tática de disponibilidade acrescentada na revisão de ponta a ponta |
 | `ACME_LATENCIA_NUCLEO_MS` | 50 | Latência simulada da chamada ao núcleo acadêmico pela camada anticorrupção |
 | `ACME_LATENCIA_OFERTA_MS` | 20 | Latência simulada da leitura do catálogo de turmas |
 

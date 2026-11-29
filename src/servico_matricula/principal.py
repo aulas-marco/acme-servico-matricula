@@ -32,6 +32,7 @@ def criar_aplicacao(
     latencia_oferta_s: float | None = None,
     trabalhadores_fila: int | None = None,
     capacidade_fila: int | None = None,
+    tempo_limite_nucleo_s: float | None = None,
 ) -> FastAPI:
     """Monta a aplicação. Parâmetros omitidos são lidos das variáveis de ambiente."""
     if latencia_nucleo_s is None:
@@ -42,10 +43,14 @@ def criar_aplicacao(
         trabalhadores_fila = _inteiro_do_ambiente("ACME_TRABALHADORES_FILA", 32)
     if capacidade_fila is None:
         capacidade_fila = _inteiro_do_ambiente("ACME_CAPACIDADE_FILA", 2000)
+    if tempo_limite_nucleo_s is None:
+        tempo_limite_nucleo_s = _inteiro_do_ambiente("ACME_TEMPO_LIMITE_NUCLEO_MS", 2000) / 1000
 
     catalogo = CatalogoOferta(gerar_turmas(), latencia_leitura_s=latencia_oferta_s)
     oferta = CacheOferta(catalogo, validade_s=60.0)
-    elegibilidade = ServicoElegibilidade(FachadaNucleoSimulada(latencia_s=latencia_nucleo_s))
+    elegibilidade = ServicoElegibilidade(
+        FachadaNucleoSimulada(latencia_s=latencia_nucleo_s), tempo_limite_s=tempo_limite_nucleo_s
+    )
     matricula = ServicoMatricula(oferta, elegibilidade, RepositorioMatriculas())
     fila = FilaConfirmacao(matricula, trabalhadores=trabalhadores_fila, capacidade=capacidade_fila)
 

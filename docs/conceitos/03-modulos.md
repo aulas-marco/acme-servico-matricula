@@ -61,7 +61,7 @@ class ConsultaOferta(Protocol):
 
 A implementação da oferta é a classe [`CatalogoOferta`, em `oferta/catalogo.py`](../../src/servico_matricula/oferta/catalogo.py#L40-L70), que fica atrás desse protocolo. A troca da memória por um banco de dados alteraria só essa classe. O contrato da elegibilidade tem a mesma forma, com o resultado da verificação e o protocolo do verificador.
 
-[`VerificadorElegibilidade`, em `elegibilidade/contrato.py`](../../src/servico_matricula/elegibilidade/contrato.py#L13-L18)
+[`VerificadorElegibilidade`, em `elegibilidade/contrato.py`](../../src/servico_matricula/elegibilidade/contrato.py#L17-L25)
 
 ```python
 class VerificadorElegibilidade(Protocol):
@@ -80,7 +80,7 @@ pytest tests/test_oferta.py -v
 
 A elegibilidade precisa dos pré-requisitos da turma, que a forma mais curta obteria importando o contrato da oferta. O verificador recebe os pré-requisitos como textos e nunca recebe a turma, de modo que os dois módulos permanecem independentes e podem mudar em ritmos diferentes.
 
-[`ServicoElegibilidade.verificar`, em `elegibilidade/verificador.py`](../../src/servico_matricula/elegibilidade/verificador.py#L13-L28)
+[`ServicoElegibilidade.verificar`, em `elegibilidade/verificador.py`](../../src/servico_matricula/elegibilidade/verificador.py#L19-L39)
 
 ```python
     async def verificar(
@@ -194,7 +194,7 @@ class ServicoMatricula:
 
 As recusas do serviço são exceções declaradas no contrato da matrícula. A rota HTTP traduz cada recusa num código de resposta, conforme a tabela abaixo.
 
-[`api.py`](../../src/servico_matricula/matricula/api.py#L17-L22)
+[`api.py`](../../src/servico_matricula/matricula/api.py#L18-L23)
 
 ```python
 CODIGO_HTTP_POR_RECUSA: dict[type[MatriculaRecusada], int] = {
@@ -213,7 +213,7 @@ pytest tests/test_matricula.py tests/test_api.py -v
 
 Mark Seemann define a raiz de composição como o ponto único da aplicação em que as implementações concretas são criadas e ligadas pelas interfaces. Os módulos recebem as dependências prontas e não sabem qual implementação foi escolhida. No serviço de matrícula esse ponto é a função `criar_aplicacao` do arquivo `principal.py`, que é o único arquivo a importar as implementações concretas dos três módulos.
 
-[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L46-L49)
+[`criar_aplicacao`, em `principal.py`](../../src/servico_matricula/principal.py#L49-L54)
 
 ```python
     oferta = CatalogoOferta(gerar_turmas(), latencia_leitura_s=latencia_oferta_s)

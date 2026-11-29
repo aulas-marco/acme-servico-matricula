@@ -54,8 +54,20 @@ class SessaoDeAluno(HttpUser):
             name=NOME_CONFIRMACAO,
             catch_response=True,
         ) as resposta:
-            if resposta.status_code == 201 or resposta.status_code in RECUSAS_DE_NEGOCIO:
+            if resposta.status_code == 201:
                 resposta.success()
+            elif resposta.status_code in RECUSAS_DE_NEGOCIO:
+                resposta.success()
+                # Contagem à parte das recusas, que entram no percentil 95 da
+                # confirmação com tempo menor que o de uma confirmação completa.
+                self.environment.events.request.fire(
+                    request_type="RECUSA",
+                    name=f"HTTP {resposta.status_code}",
+                    response_time=0,
+                    response_length=0,
+                    exception=None,
+                    context={},
+                )
             else:
                 resposta.failure(f"HTTP {resposta.status_code}")
 
@@ -72,6 +84,14 @@ def verificar_meta(environment, **_):
         return
 
     p95_ms = estatistica.get_response_time_percentile(0.95)
+    recusas = sum(
+        environment.stats.get(f"HTTP {codigo}", "RECUSA").num_requests
+        for codigo in RECUSAS_DE_NEGOCIO
+    )
+    print(
+        f"Recusas por regra de negócio entre as confirmações: {recusas} "
+        f"({recusas / estatistica.num_requests:.1%})"
+    )
     taxa_falhas = estatistica.num_failures / estatistica.num_requests
     print(
         f"Confirmações: {estatistica.num_requests} | percentil 95: {p95_ms:.0f} ms "

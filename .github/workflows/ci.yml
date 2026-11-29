@@ -1,7 +1,8 @@
 # Esteira de integração contínua do serviço de matrícula.
 # Cada alteração enviada ao repositório executa as funções de adequação:
 # testes automatizados, contratos de dependência entre módulos e um teste
-# de carga reduzido com a meta do percentil 95 e o limite de falhas.
+# de carga reduzido com a meta do percentil 95 e o limite de falhas, além
+# da validação do modelo C4 escrito em Structurizr DSL.
 name: Integração contínua
 
 on:
@@ -46,3 +47,11 @@ jobs:
         with:
           name: resultado-teste-carga
           path: carga/resultados/execucao-*
+
+  modelo-c4:
+    name: Validação do modelo C4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valida o modelo em Structurizr DSL
+        run: docker run --rm -v "$PWD/docs/c4:/w" structurizr/structurizr validate -workspace /w/workspace.dsl

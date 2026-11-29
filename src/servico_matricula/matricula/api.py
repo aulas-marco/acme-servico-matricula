@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel
 
+from servico_matricula.elegibilidade.contrato import NucleoIndisponivel
 from servico_matricula.matricula.contrato import (
     AlunoInelegivel,
     MatriculaDuplicada,
@@ -45,6 +46,12 @@ def criar_rotas(fila: FilaConfirmacao, idempotencia: RegistroIdempotencia) -> AP
             raise HTTPException(CODIGO_HTTP_POR_RECUSA[type(recusa)], recusa.motivo)
         except ChaveReutilizada as erro:
             raise HTTPException(422, str(erro))
+        except NucleoIndisponivel:
+            raise HTTPException(
+                503,
+                "Núcleo acadêmico indisponível no momento. Repita o pedido com a mesma chave.",
+                headers={"Retry-After": "5"},
+            )
         except FilaCheia:
             raise HTTPException(
                 503,

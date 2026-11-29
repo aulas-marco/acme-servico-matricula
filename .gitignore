@@ -8,3 +8,4 @@ build/
 dist/
 carga/resultados/execucao-*
 .DS_Store
+docs/c4/saida/
