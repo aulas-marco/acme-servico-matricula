@@ -52,7 +52,7 @@ Este cenário não consta do enunciado e foi derivado do cenário de desempenho,
 
 ## Pontos em aberto
 
-- O enunciado não fixa limite de taxa de erro durante o pico. A medida do cenário de desempenho trata apenas do tempo.
+- O enunciado não fixa limite de taxa de erro durante o pico. A medida do cenário de desempenho trata apenas do tempo. O teste de carga adota como suposição o limite de 0,1% de falhas. Esse limite deriva da meta de disponibilidade de 99,9%.
 - Falta definir se o tempo de espera numa fila de admissão conta dentro dos 4 segundos.
 - A base do percentual de disponibilidade, se o tempo corrido da janela ou apenas o horário de atendimento, precisa ser confirmada.
 

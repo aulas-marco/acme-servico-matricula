@@ -17,6 +17,7 @@ dev = [
     "pytest>=8",
     "httpx2>=2.0",
     "import-linter>=2.1",
+    "locust>=2.30",
 ]
 
 [tool.setuptools.packages.find]

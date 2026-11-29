@@ -225,7 +225,7 @@ Mark Seemann define a raiz de composição como o ponto único da aplicação em
 
 Contrato de dependência é a regra sobre quais módulos podem importar quais, escrita num formato que uma ferramenta verifica. Ford, Parsons e Kua classificam esse tipo de verificação como função de adequação. O contrato de camadas controla a direção das dependências. A composição fica acima da matrícula, que fica acima de oferta e elegibilidade. A barra vertical entre os dois últimos declara que esses módulos não podem importar um ao outro.
 
-[`pyproject.toml`](../../pyproject.toml#L40-L46)
+[`pyproject.toml`](../../pyproject.toml#L41-L47)
 
 ```toml
 name = "Camadas do monolito modular: composição acima de matrícula, que fica acima de oferta e elegibilidade, independentes entre si"
@@ -239,7 +239,7 @@ layers = [
 
 O contrato de proibição controla quais arquivos de um módulo outro módulo pode importar. A matrícula pode importar só os arquivos de contrato, porque todo o restante de oferta e de elegibilidade consta da lista de módulos proibidos.
 
-[`pyproject.toml`](../../pyproject.toml#L49-L58)
+[`pyproject.toml`](../../pyproject.toml#L50-L59)
 
 ```toml
 name = "O módulo de matrícula usa só os contratos públicos de oferta e de elegibilidade"

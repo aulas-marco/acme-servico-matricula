@@ -88,7 +88,7 @@ O código do núcleo COBOL não pode ser alterado até o fim da cláusula de exc
 
 Ford, Parsons e Kua definem função de adequação como uma verificação objetiva e automática de uma característica da arquitetura. A primeira função de adequação do projeto transforma a restrição em regra verificável. O contrato de dependência abaixo proíbe que qualquer arquivo do pacote `servico_matricula` importe os controladores do banco Oracle.
 
-[`pyproject.toml`](../../pyproject.toml#L29-L37)
+[`pyproject.toml`](../../pyproject.toml#L30-L38)
 
 ```toml
 [tool.importlinter]

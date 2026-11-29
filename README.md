@@ -78,6 +78,18 @@ curl -X POST http://localhost:8000/matriculas \
 
 Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<disciplina>-T<nn>`, como `ES1-T01` e `ARQ1-T20`. As variáveis de ambiente `ACME_LATENCIA_NUCLEO_MS` e `ACME_LATENCIA_OFERTA_MS` definem as latências simuladas do núcleo acadêmico e da leitura do catálogo de turmas, com padrão de 50 e 20 milissegundos. O documento [`docs/taticas-desempenho.md`](docs/taticas-desempenho.md) descreve as variáveis `ACME_TRABALHADORES_FILA` e `ACME_CAPACIDADE_FILA`, que definem o número de trabalhadores e a capacidade da fila de confirmação.
 
+## Teste de carga
+
+O teste de carga é a função de adequação do cenário de desempenho. O script `scripts/teste-carga.sh` inicia o serviço na porta 8000 ou na porta definida em `ACME_PORTA`. Em seguida executa o Locust sem interface gráfica e encerra o serviço ao fim. O script devolve o código de saída 1 quando o percentil 95 da confirmação passa de 4 segundos ou quando a taxa de falhas passa de 0,1%.
+
+```bash
+source .venv/bin/activate
+scripts/teste-carga.sh curto      # 50 sessões, 10 novas por segundo, 15 segundos
+scripts/teste-carga.sh completo   # 5.800 sessões, 100 novas por segundo, 10 minutos
+```
+
+Cada execução grava as estatísticas em `carga/resultados/execucao-*`, arquivos que ficam fora do controle de versão. O resultado de uma execução curta está guardado como exemplo em `carga/resultados/exemplo-curto-terminal.txt`. O modo completo distribui os usuários simulados por todos os núcleos de processador da máquina com a opção `--processes -1` do Locust e exige uma máquina com folga de memória. O serviço roda num único processo do Uvicorn, porque o estado das matrículas fica em memória.
+
 ## Estrutura do repositório
 
 | Caminho | Conteúdo |
@@ -93,4 +105,6 @@ Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<di
 | `src/servico_matricula/elegibilidade/` | Módulo de elegibilidade: situação do aluno no núcleo acadêmico e pré-requisitos |
 | `src/servico_matricula/matricula/` | Módulo de matrícula: confirmação da inscrição na turma |
 | `tests/` | Testes automatizados |
+| `carga/locustfile.py` | Teste de carga do pico de matrícula, com a verificação automática da meta |
+| `scripts/teste-carga.sh` | Inicia o serviço, executa o teste de carga e encerra o serviço |
 | `pyproject.toml` | Dependências, configuração dos testes e contratos de dependência entre módulos |

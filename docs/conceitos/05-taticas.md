@@ -214,7 +214,7 @@ A fila é iniciada e encerrada no ciclo de vida da aplicação. O registro de id
 
 O contrato de proibição do `lint-imports` recebeu o arquivo novo do cache. O cache entrou na lista de implementações da oferta que o módulo de matrícula não pode importar, por isso a matrícula continua dependendo só do contrato público.
 
-[`pyproject.toml`](../../pyproject.toml#L49-L58)
+[`pyproject.toml`](../../pyproject.toml#L50-L59)
 
 ```toml
 name = "O módulo de matrícula usa só os contratos públicos de oferta e de elegibilidade"
