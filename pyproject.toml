@@ -35,3 +35,23 @@ name = "O serviço não acessa o banco do núcleo acadêmico diretamente, só pe
 type = "forbidden"
 source_modules = ["servico_matricula"]
 forbidden_modules = ["oracledb", "cx_Oracle"]
+
+[[tool.importlinter.contracts]]
+name = "Camadas do monolito modular: composição acima de matrícula, que fica acima de oferta e elegibilidade, independentes entre si"
+type = "layers"
+layers = [
+    "servico_matricula.principal",
+    "servico_matricula.matricula",
+    "servico_matricula.oferta | servico_matricula.elegibilidade",
+]
+
+[[tool.importlinter.contracts]]
+name = "O módulo de matrícula usa só os contratos públicos de oferta e de elegibilidade"
+type = "forbidden"
+source_modules = ["servico_matricula.matricula"]
+forbidden_modules = [
+    "servico_matricula.oferta.catalogo",
+    "servico_matricula.oferta.api",
+    "servico_matricula.elegibilidade.verificador",
+    "servico_matricula.elegibilidade.fachada_nucleo",
+]

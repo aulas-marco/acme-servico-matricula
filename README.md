@@ -69,7 +69,13 @@ Para iniciar o serviço localmente:
 ```bash
 uvicorn servico_matricula.principal:app --port 8000
 curl http://localhost:8000/saude
+curl http://localhost:8000/ofertas/ES1-T01
+curl -X POST http://localhost:8000/matriculas \
+  -H 'Content-Type: application/json' \
+  -d '{"matricula_aluno": "000002", "codigo_turma": "ES1-T01"}'
 ```
+
+Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<disciplina>-T<nn>`, como `ES1-T01` e `ARQ1-T20`. As variáveis de ambiente `ACME_LATENCIA_NUCLEO_MS` e `ACME_LATENCIA_OFERTA_MS` definem as latências simuladas do núcleo acadêmico e da leitura do catálogo de turmas, com padrão de 50 e 20 milissegundos.
 
 ## Estrutura do repositório
 
@@ -78,6 +84,9 @@ curl http://localhost:8000/saude
 | `docs/enunciado.md` | Contexto da solução ACME, recorte do contêiner, requisitos e restrições |
 | `docs/conceitos/` | Conceitos de arquitetura de cada etapa, com diagramas, fontes e a ligação de cada conceito ao código e ao comando que o verifica |
 | `docs/cenarios-qualidade.md` | Cenários de qualidade de desempenho e de disponibilidade, com a conferência de cada cenário |
-| `src/servico_matricula/` | Código do serviço |
+| `src/servico_matricula/principal.py` | Raiz de composição: cria os módulos, liga os contratos e publica as rotas HTTP |
+| `src/servico_matricula/oferta/` | Módulo de oferta: turmas abertas no período e controle de vagas |
+| `src/servico_matricula/elegibilidade/` | Módulo de elegibilidade: situação do aluno no núcleo acadêmico e pré-requisitos |
+| `src/servico_matricula/matricula/` | Módulo de matrícula: confirmação da inscrição na turma |
 | `tests/` | Testes automatizados |
 | `pyproject.toml` | Dependências, configuração dos testes e contratos de dependência entre módulos |
