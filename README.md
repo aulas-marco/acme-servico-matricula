@@ -77,6 +77,7 @@ curl http://localhost:8000/saude
 | --- | --- |
 | `docs/enunciado.md` | Contexto da solução ACME, recorte do contêiner, requisitos e restrições |
 | `docs/conceitos/` | Conceitos de arquitetura de cada etapa, com diagramas, fontes e a ligação de cada conceito ao código e ao comando que o verifica |
+| `docs/cenarios-qualidade.md` | Cenários de qualidade de desempenho e de disponibilidade, com a conferência de cada cenário |
 | `src/servico_matricula/` | Código do serviço |
 | `tests/` | Testes automatizados |
 | `pyproject.toml` | Dependências, configuração dos testes e contratos de dependência entre módulos |

@@ -20,7 +20,7 @@ O serviço de matrícula tem três responsabilidades. Ele publica as turmas ofer
 
 ## Requisitos de qualidade
 
-O requisito de desempenho trata da abertura do período de matrícula. Às 08h00 do primeiro dia, o serviço precisa atender 5.800 sessões simultâneas e confirmar cada matrícula em até 4 segundos para 95% das requisições. A ordem de chegada define a prioridade de vaga em turma com lotação esgotada. Por isso o percentil 95 do tempo de confirmação decide se a inscrição do aluno é aceita antes que a vaga acabe. A medição atual do sistema legado nessa situação é de 11,8 segundos no percentil 95. A taxa de erro medida na mesma situação é de 6,3%.
+O requisito de desempenho trata da abertura do período de matrícula. Às 08h00 do primeiro dia, o serviço precisa atender 5.800 sessões simultâneas e confirmar cada matrícula em até 4 segundos para 95% das requisições. O pico é medido nos 30 minutos seguintes à abertura. A ordem de chegada define a prioridade de vaga em turma com lotação esgotada. Por isso o percentil 95 do tempo de confirmação decide se a inscrição do aluno é aceita antes que a vaga acabe. A medição atual do sistema legado nessa situação é de 11,8 segundos no percentil 95. A taxa de erro medida na mesma situação é de 6,3%.
 
 O requisito de disponibilidade exige que o serviço fique disponível em 99,9% do tempo durante a janela de matrícula. O incidente mais grave registrado pela ACME na abertura da matrícula durou 260 minutos e teve como causa o esgotamento das tarefas concorrentes do monitor CICS do núcleo.
 
