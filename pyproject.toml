@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "servico-matricula"
+version = "0.1.0"
+description = "Serviço de matrícula da ACME, projeto prático da disciplina Projeto de Arquitetura de Software"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx2>=2.0",
+    "import-linter>=2.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.importlinter]
+root_package = "servico_matricula"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "O serviço não acessa o banco do núcleo acadêmico diretamente, só pela camada anticorrupção"
+type = "forbidden"
+source_modules = ["servico_matricula"]
+forbidden_modules = ["oracledb", "cx_Oracle"]
