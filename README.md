@@ -84,6 +84,8 @@ Os alunos simulados vão de `000001` a `038400`. As turmas seguem o padrão `<di
 | `docs/enunciado.md` | Contexto da solução ACME, recorte do contêiner, requisitos e restrições |
 | `docs/conceitos/` | Conceitos de arquitetura de cada etapa, com diagramas, fontes e a ligação de cada conceito ao código e ao comando que o verifica |
 | `docs/cenarios-qualidade.md` | Cenários de qualidade de desempenho e de disponibilidade, com a conferência de cada cenário |
+| `docs/adr/` | Registros de decisão arquitetural no formato de Nygard |
+| `docs/rastreabilidade.md` | Ligação entre cenário de qualidade, decisão, código e verificação |
 | `src/servico_matricula/principal.py` | Raiz de composição: cria os módulos, liga os contratos e publica as rotas HTTP |
 | `src/servico_matricula/oferta/` | Módulo de oferta: turmas abertas no período e controle de vagas |
 | `src/servico_matricula/elegibilidade/` | Módulo de elegibilidade: situação do aluno no núcleo acadêmico e pré-requisitos |
